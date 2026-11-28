@@ -230,7 +230,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
         setSchoolDetails(loadedSchool || {
           id: activeId,
           name: effectiveName,
-          logo_url: null,
+          logo_url: '/images/academy-logo.jpeg',
           theme_color: '#4f46e5',
           address: 'Campus Address',
           phone: '+1 (555) 000-1234',
@@ -239,7 +239,7 @@ export function SchoolProvider({ children }: { children: React.ReactNode }) {
           status: 'active'
         })
         setSchoolName(effectiveName)
-        setSchoolLogoUrl(loadedSchool?.logo_url || null)
+        setSchoolLogoUrl(loadedSchool?.logo_url || '/images/academy-logo.jpeg')
       } else {
         setSchoolDetails(null)
         setSchoolName(null)
