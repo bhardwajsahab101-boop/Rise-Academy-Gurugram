@@ -189,11 +189,12 @@ export function PublicHeader() {
       {/* ========================================================
           2. MAIN DESKTOP NAVBAR
           ======================================================== */}
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-3.5 sm:px-6 lg:px-8">
         
         {/* LEFT: Rise Academy Logo & Name */}
-        <Link href="/" className="flex items-center group py-2 shrink-0 select-none">
-          <RiseAcademyLogo size={44} showText={true} lightText={true} />
+        <Link href="/" className="flex items-center group py-2 min-w-0 select-none">
+          <RiseAcademyLogo size={36} className="sm:hidden" showText={true} lightText={true} />
+          <RiseAcademyLogo size={44} className="hidden sm:flex" showText={true} lightText={true} />
         </Link>
 
         {/* CENTER: Main Links (Home, About, Courses) & More Dropdown */}
@@ -311,11 +312,11 @@ export function PublicHeader() {
         {/* ========================================================
             3. MOBILE HAMBURGER BUTTON
             ======================================================== */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
           {/* Compact Enquire CTA on mobile header */}
           <Link
             href="/contact"
-            className="rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 shadow-sm sm:inline-flex"
+            className="rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-2.5 sm:px-3 py-1.5 text-[11px] font-bold text-slate-950 shadow-sm shrink-0"
           >
             Enquire
           </Link>
@@ -325,7 +326,7 @@ export function PublicHeader() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="rounded-xl p-2 text-slate-300 hover:text-white hover:bg-[#101d3f] border border-transparent hover:border-[#1e3570] transition-colors cursor-pointer"
+            className="rounded-xl p-1.5 sm:p-2 text-slate-300 hover:text-white hover:bg-[#101d3f] border border-transparent hover:border-[#1e3570] transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="h-6 w-6 text-amber-400" /> : <Menu className="h-6 w-6 text-amber-400" />}
           </button>

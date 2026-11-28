@@ -151,7 +151,7 @@ export default function RiseAcademyLandingPage() {
   ) || RISE_ACADEMY_COURSE_CATEGORIES[0]
 
   return (
-    <div className="min-h-screen bg-[#070d1e] text-slate-100 font-sans selection:bg-orange-500/30 selection:text-orange-200 flex flex-col">
+    <div className="min-h-screen bg-[#070d1e] text-slate-100 font-sans selection:bg-orange-500/30 selection:text-orange-200 flex flex-col w-full max-w-full overflow-x-hidden">
       <PublicHeader />
       
       {/* ========================================================
@@ -159,9 +159,9 @@ export default function RiseAcademyLandingPage() {
       ======================================================== */}
       <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32 border-b border-[#162652]">
         {/* Ambient background glows */}
-        <div className="absolute top-0 left-1/4 -z-10 h-96 w-96 rounded-full bg-blue-600/15 blur-3xl" />
-        <div className="absolute bottom-10 right-10 -z-10 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-[500px] w-[800px] bg-[#0b152d] opacity-50" />
+        <div className="absolute top-0 left-1/4 -z-10 h-96 w-96 rounded-full bg-blue-600/15 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-10 -z-10 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-[500px] w-[800px] max-w-full bg-[#0b152d] opacity-50 pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

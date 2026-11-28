@@ -14,7 +14,7 @@ export function RiseAcademyLogo({
   lightText = true,
 }: RiseAcademyLogoProps) {
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
+    <div className={`flex items-center gap-2 sm:gap-3 select-none min-w-0 ${className}`}>
       {/* Official Symbol: Orange Sunburst + Student Figure in Blue/White + Green Open Book */}
       <svg
         width={size}
@@ -159,18 +159,21 @@ export function RiseAcademyLogo({
 
       {/* Optional Brand Typography */}
       {showText && (
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0">
           <div className="flex items-center gap-1.5">
             <span
-              className={`font-serif text-lg sm:text-xl font-black tracking-tight leading-none ${
+              className={`font-serif text-base sm:text-xl font-black tracking-tight leading-none truncate ${
                 lightText ? "text-white" : "text-[#0b152d]"
               }`}
             >
               RISE ACADEMY
             </span>
           </div>
-          <span className="text-[10px] uppercase font-bold tracking-widest text-[#f97316] mt-0.5">
+          <span className="text-[8px] sm:text-[10px] uppercase font-bold tracking-wider sm:tracking-widest text-[#f97316] mt-0.5 truncate hidden sm:block">
             The Best Coaching in Gurugram
+          </span>
+          <span className="text-[8px] uppercase font-bold tracking-wider text-[#f97316] mt-0.5 sm:hidden">
+            Gurugram
           </span>
         </div>
       )}
