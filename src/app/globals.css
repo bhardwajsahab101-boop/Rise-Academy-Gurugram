@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-650: #4338ca;
+  --color-indigo-150: #e0e7ff;
+  --color-slate-55: #f8fafc;
+  --color-slate-150: #e2e8f0;
+  --color-slate-350: #cbd5e1;
+  --color-slate-450: #94a3b8;
+  --color-slate-650: #475569;
+  --color-slate-805: #1e293b;
+  --color-slate-855: #0f172a;
+  --color-rose-250: #fecdd3;
+
+  /* Official Rise Academy Palette: Navy Blue, Orange, Golden Yellow, Green, White */
+  --color-navy-950: #070d1e;
+  --color-navy-900: #0b152d;
+  --color-navy-850: #101d3f;
+  --color-navy-800: #162652;
+  --color-navy-700: #1e3570;
+
+  --color-rise-orange: #f97316;
+  --color-rise-orange-dark: #ea580c;
+  --color-rise-orange-light: #ffedd5;
+
+  --color-rise-yellow: #f59e0b;
+  --color-rise-yellow-light: #fef3c7;
+
+  --color-rise-green: #16a34a;
+  --color-rise-green-light: #dcfce7;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
