@@ -7,7 +7,7 @@ import { MapPin, Phone, Mail, Clock, ShieldCheck, Star, ExternalLink, MessageSqu
 export function PublicFooter() {
   return (
     <>
-      <footer className="border-t border-[#222633] bg-[#08090b] text-stone-300 pb-24 md:pb-0">
+      <footer className="border-t border-white/[0.08] bg-[#0A0F1F] text-slate-300 pb-24 md:pb-0">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             {/* Column 1: Brand & Google Verification */}

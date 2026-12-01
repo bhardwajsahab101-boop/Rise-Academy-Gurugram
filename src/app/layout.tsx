@@ -44,7 +44,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col font-sans bg-[#08090b] text-[#f5f2eb]" suppressHydrationWarning>
+      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col font-sans bg-[#0a0f1f] text-[#f5f7fc]" suppressHydrationWarning>
         <SchoolProvider>
           <UploadProvider>
             {children}

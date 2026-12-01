@@ -23,13 +23,15 @@ body {
   --color-slate-855: #0f172a;
   --color-rose-250: #fecdd3;
 
-  /* Rise Academy Editorial Palette: Obsidian, Warm Charcoal, Ivory, Restrained Gold */
-  --color-obsidian-950: #08090b;
-  --color-obsidian-900: #0e1015;
-  --color-obsidian-850: #14171f;
-  --color-obsidian-800: #1b1f2a;
+  /* Rise Academy Editorial & Midnight Navy Palette */
+  --color-obsidian-950: #0a0f1f;
+  --color-obsidian-900: #0e1424;
+  --color-obsidian-850: #13192b;
+  --color-obsidian-800: #1b2238;
+  --color-terracotta: #c84b1d;
+  --color-terracotta-dark: #b03f16;
   --color-ivory: #f5f2eb;
-  --color-gold-primary: #c89d47;
+  --color-gold-primary: #d9a136;
   --color-gold-light: #e4c57e;
 
   /* Legacy Palette Tokens Preserved for ERP/Dashboard Compatibility */
