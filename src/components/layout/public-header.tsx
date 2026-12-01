@@ -142,12 +142,14 @@ export function PublicHeader() {
             )}
           </button>
 
-          <Link
-            href={isHome ? '#hero-callback' : '/contact'}
+          <a
+            href={`${ACADEMY_PLACEHOLDERS.whatsappUrl}?text=${encodeURIComponent('Hi Rise Academy, I would like to enroll and know more about your courses.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full bg-[#C84B1D] hover:bg-[#B24016] px-5 py-2.5 text-sm font-semibold text-white transition-colors shadow-md shadow-black/25"
           >
             Enroll now
-          </Link>
+          </a>
         </div>
       </div>
 

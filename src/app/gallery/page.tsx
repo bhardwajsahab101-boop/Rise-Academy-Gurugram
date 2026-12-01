@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#08090b] text-[#f5f2eb] w-full max-w-full overflow-x-hidden">
+    <div className="flex min-h-screen flex-col bg-[#0A0F1F] text-white w-full max-w-full overflow-x-hidden">
       <PublicHeader />
       <main className="flex-1 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">

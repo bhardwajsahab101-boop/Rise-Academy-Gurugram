@@ -110,9 +110,9 @@ export function GalleryShowcase() {
             key={item.id}
             type="button"
             onClick={() => setLightboxIndex(idx)}
-            className={`group relative rounded-2xl border border-[#222633] bg-[#0e1015] overflow-hidden text-left hover:border-[#c89d47]/60 transition-colors cursor-pointer ${item.spanClass}`}
+            className={`group relative rounded-2xl border border-white/[0.08] bg-[#13192B] overflow-hidden text-left hover:border-[#c89d47]/60 transition-colors cursor-pointer ${item.spanClass}`}
           >
-            <div className={`relative w-full bg-[#101217] overflow-hidden ${item.heightClass}`}>
+            <div className={`relative w-full bg-[#0A0F1F] overflow-hidden ${item.heightClass}`}>
               {item.mediaType === 'video' ? (
                 <video
                   src={`${item.src}#t=0.5`}

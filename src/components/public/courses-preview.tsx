@@ -8,13 +8,13 @@ import { Check, ArrowRight, GraduationCap, Languages, Laptop, MessageSquare } fr
 
 export function CoursesPreview() {
   return (
-    <section className="py-6 bg-[#08090b]">
+    <section className="py-6 bg-[#0A0F1F]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
         {RISE_ACADEMY_COURSE_CATEGORIES.map((category) => (
           <div
             key={category.id}
             id={category.id}
-            className="rounded-2xl border border-[#222633] bg-[#0e1015] p-6 sm:p-10"
+            className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-6 sm:p-10"
           >
             {/* Category Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#1c202c]">
@@ -61,10 +61,10 @@ export function CoursesPreview() {
                   <article
                     key={program.id}
                     id={program.id}
-                    className="group h-full flex flex-col justify-between rounded-2xl border border-[#222633] bg-[#101217] overflow-hidden hover:border-[#c89d47]/50 transition-colors"
+                    className="group h-full flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0E1424] overflow-hidden hover:border-[#c89d47]/50 transition-colors"
                   >
                     <div>
-                      <div className="relative aspect-[16/10] w-full bg-[#08090b] border-b border-[#1c202c] overflow-hidden">
+                      <div className="relative aspect-[16/10] w-full bg-[#0A0F1F] border-b border-white/[0.08] overflow-hidden">
                         <Image
                           src={program.imagePath}
                           alt={program.imageAlt}
@@ -73,13 +73,13 @@ export function CoursesPreview() {
                           loading="eager"
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#08090b]/80 via-transparent to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1F]/80 via-transparent to-transparent pointer-events-none" />
                         <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#e4c57e]">
                             {program.wingOrType}
                           </span>
                           {program.classes && (
-                            <span className="rounded-full border border-[#c89d47]/40 bg-[#08090b]/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#f5f2eb]">
+                            <span className="rounded-full border border-[#c89d47]/40 bg-[#0A0F1F]/85 px-2.5 py-0.5 text-[10px] font-semibold text-[#f5f2eb]">
                               {program.classes}
                             </span>
                           )}

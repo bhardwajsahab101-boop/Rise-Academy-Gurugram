@@ -62,7 +62,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#08090b] text-[#f5f2eb] w-full max-w-full overflow-x-hidden">
+    <div className="flex min-h-screen flex-col bg-[#0A0F1F] text-white w-full max-w-full overflow-x-hidden">
       <PublicHeader />
       <main className="flex-1 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
@@ -84,9 +84,9 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <a
                   href={`tel:${ACADEMY_PLACEHOLDERS.phone}`}
-                  className="rounded-2xl border border-[#222633] bg-[#0e1015] p-5 hover:border-[#c89d47]/50 transition-colors"
+                  className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-5 hover:border-[#c89d47]/50 transition-colors"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e] mb-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-[#e4c57e] mb-3">
                     <Phone className="h-4 w-4" />
                   </div>
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">Direct Phone</h2>
@@ -97,7 +97,7 @@ export default function ContactPage() {
                   href={ACADEMY_PLACEHOLDERS.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-2xl border border-emerald-500/30 bg-[#0e1015] p-5 hover:border-emerald-500/60 transition-colors"
+                  className="rounded-2xl border border-emerald-500/30 bg-[#13192B] p-5 hover:border-emerald-500/60 transition-colors"
                 >
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 mb-3">
                     <MessageSquare className="h-4 w-4" />
@@ -108,17 +108,17 @@ export default function ContactPage() {
 
                 <a
                   href={`mailto:${ACADEMY_PLACEHOLDERS.email}`}
-                  className="rounded-2xl border border-[#222633] bg-[#0e1015] p-5 hover:border-[#c89d47]/50 transition-colors"
+                  className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-5 hover:border-[#c89d47]/50 transition-colors"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e] mb-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-[#e4c57e] mb-3">
                     <Mail className="h-4 w-4" />
                   </div>
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">Email</h2>
                   <p className="text-sm font-semibold text-[#f7f4ed] mt-1 truncate">{ACADEMY_PLACEHOLDERS.email}</p>
                 </a>
 
-                <div className="rounded-2xl border border-[#222633] bg-[#0e1015] p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e] mb-3">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-[#e4c57e] mb-3">
                     <Clock className="h-4 w-4" />
                   </div>
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">Office Hours</h2>
@@ -126,8 +126,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#222633] bg-[#0e1015] overflow-hidden">
-                <div className="p-4 border-b border-[#1c202c] flex items-center justify-between">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#13192B] overflow-hidden">
+                <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#f7f4ed]">
                     <MapPin className="h-4 w-4 text-[#c89d47]" />
                     <span>Campus Location</span>
@@ -142,7 +142,7 @@ export default function ContactPage() {
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
-                <div className="aspect-video w-full bg-[#101217]">
+                <div className="aspect-video w-full bg-[#0A0F1F]">
                   <iframe
                     title="Rise Academy Location Map"
                     src="https://maps.google.com/maps?q=A-117%2C%20Bajghera%20Road%2C%20New%20Palam%20Vihar%2C%20Block%20B%2C%20Chowk%2C%20Sector%20110%2C%20Gurugram%2C%20Haryana%20122017&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -162,7 +162,7 @@ export default function ContactPage() {
 
             {/* Right 6: Enquiry Form */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[#c89d47]/35 bg-[#0e1015] p-6 sm:p-8 shadow-2xl shadow-black/40">
+              <div className="rounded-2xl border border-white/[0.1] bg-[#13192B] p-6 sm:p-8 shadow-2xl shadow-black/40">
                 <h2 className="font-serif text-3xl font-semibold text-[#f7f4ed]">Send an Enquiry</h2>
                 <p className="text-xs text-stone-400 mt-1 mb-6">
                   Complete the inquiry form below and our counseling department will respond promptly.

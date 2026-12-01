@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#08090b] text-[#f5f2eb] w-full max-w-full overflow-x-hidden">
+    <div className="flex min-h-screen flex-col bg-[#0A0F1F] text-white w-full max-w-full overflow-x-hidden">
       <PublicHeader />
       <main className="flex-1 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
@@ -47,7 +47,7 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#c89d47]/25 bg-[#101217] shadow-2xl shadow-black/50">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/[0.1] bg-[#13192B] shadow-2xl shadow-black/50">
                 <Image
                   src="/images/intro-mentorship.jpg"
                   alt="Rise Academy study volumes and warm desk lighting"
@@ -55,15 +55,15 @@ export default function AboutPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08090b]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1F]/80 via-transparent to-transparent" />
               </div>
             </div>
           </div>
 
           {/* Mission, Methodology & Standards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-[#1c202c]">
-            <div className="rounded-2xl border border-[#222633] bg-[#0e1015] p-7 space-y-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-white/[0.08]">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-7 space-y-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-[#e4c57e]">
                 <Target className="h-5 w-5" />
               </div>
               <h2 className="font-serif text-2xl font-semibold text-[#f7f4ed]">Our Mission</h2>
@@ -72,8 +72,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#222633] bg-[#0e1015] p-7 space-y-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e]">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-7 space-y-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-[#e4c57e]">
                 <Compass className="h-5 w-5" />
               </div>
               <h2 className="font-serif text-2xl font-semibold text-[#f7f4ed]">Our Methodology</h2>
@@ -82,8 +82,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#222633] bg-[#0e1015] p-7 space-y-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-emerald-400">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#13192B] p-7 space-y-4">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-emerald-400">
                 <Award className="h-5 w-5" />
               </div>
               <h2 className="font-serif text-2xl font-semibold text-[#f7f4ed]">Our Standards</h2>
@@ -94,7 +94,7 @@ export default function AboutPage() {
           </div>
 
           {/* Founder Feature */}
-          <div className="rounded-2xl border border-[#c89d47]/35 bg-[#101217] p-8 sm:p-12">
+          <div className="rounded-2xl border border-[#c89d47]/35 bg-[#13192B] p-8 sm:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-4 space-y-3">
                 <div className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-[#181c26] border border-[#c89d47]/40 font-serif text-4xl font-semibold text-[#e4c57e]">

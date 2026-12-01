@@ -233,12 +233,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex font-sans antialiased text-slate-850">
+    <div className="min-h-screen bg-[#0A0F1F] flex font-sans antialiased text-slate-850">
       
       {/* ========================================================
           LEFT PANEL — Rise Academy Welcome & Institutional Identity
           ======================================================== */}
-      <div className="hidden lg:flex lg:w-1/2 xl:w-5/12 bg-[#08090b] border-r border-[#222633] flex-col justify-between p-10 xl:p-14 relative overflow-hidden select-none">
+      <div className="hidden lg:flex lg:w-1/2 xl:w-5/12 bg-[#0A0F1F] border-r border-white/[0.08] flex-col justify-between p-10 xl:p-14 relative overflow-hidden select-none">
         
         {/* Subtle Decorative Geometry & Warm Gold Glow */}
         <div className="absolute inset-0 bg-[radial-gradient(#252a38_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
@@ -264,7 +264,7 @@ export default function LoginPage() {
         <div className="relative z-10 my-auto py-8 space-y-7 max-w-lg">
           
           {/* Tagline Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101217] border border-[#252a38] text-[#e4c57e] text-xs font-medium shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13192B] border border-white/[0.08] text-[#e4c57e] text-xs font-medium shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#c89d47] shrink-0" />
             <span>Speak with Confidence. Rise with Excellence.</span>
           </div>
@@ -282,7 +282,7 @@ export default function LoginPage() {
           {/* Institutional Highlights Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
             
-            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+            <div className="p-4 rounded-xl bg-[#13192B] border border-white/[0.08] space-y-1.5">
               <div className="flex items-center gap-2 text-[#e4c57e]">
                 <GraduationCap className="w-4 h-4" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Leadership</span>
@@ -292,7 +292,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+            <div className="p-4 rounded-xl bg-[#13192B] border border-white/[0.08] space-y-1.5">
               <div className="flex items-center gap-2 text-emerald-400">
                 <Award className="w-4 h-4" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Rating</span>
@@ -302,7 +302,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+            <div className="p-4 rounded-xl bg-[#13192B] border border-white/[0.08] space-y-1.5">
               <div className="flex items-center gap-2 text-[#c89d47]">
                 <ShieldCheck className="w-4 h-4" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Curriculum</span>
@@ -312,7 +312,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+            <div className="p-4 rounded-xl bg-[#13192B] border border-white/[0.08] space-y-1.5">
               <div className="flex items-center gap-2 text-[#e4c57e]">
                 <MapPin className="w-4 h-4" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Campus</span>

@@ -38,11 +38,11 @@ export function FacultyPreview() {
   ];
 
   return (
-    <section className="py-6 bg-[#08090b]">
+    <section className="py-6 bg-[#0A0F1F]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Featured Director Card */}
-          <article className="lg:col-span-5 rounded-2xl border border-[#c89d47]/40 bg-[#101217] p-7 sm:p-8 flex flex-col justify-between">
+          <article className="lg:col-span-5 rounded-2xl border border-[#c89d47]/40 bg-[#13192B] p-7 sm:p-8 flex flex-col justify-between">
             <div className="space-y-5">
               <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#181c26] border border-[#c89d47]/40 text-[#e4c57e]">
@@ -81,10 +81,10 @@ export function FacultyPreview() {
                 return (
                   <article
                     key={faculty.name}
-                    className="h-full rounded-2xl border border-[#222633] bg-[#0e1015] p-6 flex flex-col justify-between hover:border-[#c89d47]/45 transition-colors"
+                    className="h-full rounded-2xl border border-white/[0.08] bg-[#13192B] p-6 flex flex-col justify-between hover:border-[#c89d47]/45 transition-colors"
                   >
                     <div className="space-y-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#222B40] border border-white/[0.08] text-[#e4c57e]">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
