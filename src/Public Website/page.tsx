@@ -563,14 +563,13 @@ export default function RiseAcademyLandingPage() {
 
           <article className="rounded-3xl bg-[#131A2D] border border-white/[0.08] p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-              <div className="h-24 w-24 shrink-0 rounded-full overflow-hidden border border-white/15 bg-[#0D1221]">
-                <video
-                  src="/videos/WhatsApp%20Video%202026-11-27%20at%2021.05.00.mp4#t=1.2"
-                  preload="metadata"
-                  muted
-                  playsInline
-                  aria-label="Ravil Sir portrait"
-                  className="h-full w-full object-cover object-top scale-125"
+              <div className="relative h-24 w-24 shrink-0 rounded-full overflow-hidden border border-white/15 bg-[#0D1221]">
+                <Image
+                  src="/images/ravil-sir-instagram.jpg"
+                  alt="Ravil Sir — Founder of Rise Academy"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-center"
                 />
               </div>
 
@@ -742,14 +741,13 @@ export default function RiseAcademyLandingPage() {
             {/* Avatar + Stats */}
             <div className="flex items-center gap-5">
               <div className="rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[2.5px] shrink-0">
-                <div className="h-20 w-20 rounded-full overflow-hidden bg-[#0D111E] border-2 border-[#0D111E]">
-                  <video
-                    src="/videos/WhatsApp%20Video%202026-11-27%20at%2021.05.00.mp4#t=1.2"
-                    preload="metadata"
-                    muted
-                    playsInline
-                    aria-label="Rise Academy Instagram Avatar"
-                    className="h-full w-full object-cover object-top scale-125"
+                <div className="relative h-20 w-20 rounded-full overflow-hidden bg-[#0D111E] border-2 border-[#0D111E]">
+                  <Image
+                    src="/images/ravil-sir-instagram.jpg"
+                    alt="Rise Academy @riseacademyenglish profile avatar"
+                    fill
+                    sizes="80px"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
