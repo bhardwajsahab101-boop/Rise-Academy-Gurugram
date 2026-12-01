@@ -15,6 +15,8 @@ export interface CourseProgramItem {
   title: string;
   wingOrType?: string;
   classes?: string;
+  imagePath: string;
+  imageAlt: string;
   subjectsOrModules: string[];
   description: string;
   highlights: string[];
@@ -41,6 +43,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         title: "Junior Wing",
         wingOrType: "Primary Foundation",
         classes: "Classes 1 – 5",
+        imagePath: "/images/courses/junior-wing.jpg",
+        imageAlt: "Junior Wing Primary Foundation Coaching for Classes 1 to 5",
         subjectsOrModules: ["Mathematics", "General Science", "English Language & Grammar", "Social Studies"],
         description: "Focus on curiosity, strong foundational numeracy, language articulation, and joyful concept-based understanding.",
         highlights: [
@@ -55,6 +59,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         title: "Middle Wing",
         wingOrType: "Preparatory Core",
         classes: "Classes 6 – 8",
+        imagePath: "/images/courses/middle-wing.jpg",
+        imageAlt: "Middle Wing Preparatory Core Coaching for Classes 6 to 8",
         subjectsOrModules: ["Mathematics", "Integrated Science (Physics, Chemistry, Biology)", "English Literature & Grammar", "Social Science"],
         description: "Bridging core elementary knowledge with analytical problem-solving and rigorous exam readiness.",
         highlights: [
@@ -69,6 +75,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         title: "Senior Wing",
         wingOrType: "Board & Competitive Mastery",
         classes: "Classes 9 – 12",
+        imagePath: "/images/courses/senior-wing.jpg",
+        imageAlt: "Senior Wing Board and Commerce Coaching for Classes 9 to 12",
         subjectsOrModules: [
           "Mathematics",
           "Science (Physics, Chemistry, Biology)",
@@ -100,6 +108,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         id: "spoken-english-core",
         title: "Spoken English & Fluency",
         wingOrType: "Interactive Communication",
+        imagePath: "/images/courses/spoken-english.jpg",
+        imageAlt: "Spoken English and Communication Fluency Program",
         subjectsOrModules: ["Spoken English", "Daily Conversation Drills", "Pronunciation & Phonetics", "Vocabulary Expansion"],
         description: "Overcome hesitation, master natural conversational English, and communicate with clarity in social and academic environments.",
         highlights: [
@@ -113,6 +123,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         id: "personality-interview",
         title: "Personality Development & Interview Preparation",
         wingOrType: "Career Readiness",
+        imagePath: "/images/courses/personality-interview.jpg",
+        imageAlt: "Personality Development and Job Interview Preparation",
         subjectsOrModules: ["Personality Development", "Job Interview Preparation", "Body Language & Etiquette", "Public Speaking"],
         description: "Comprehensive personality grooming, HR and technical mock interviews, and confident self-presentation for career aspirants.",
         highlights: [
@@ -126,6 +138,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         id: "ielts-pte",
         title: "IELTS & PTE International Preparation",
         wingOrType: "Study & Work Abroad",
+        imagePath: "/images/courses/ielts-pte.jpg",
+        imageAlt: "IELTS and PTE Academic International Test Preparation",
         subjectsOrModules: ["IELTS (Academic & General)", "PTE Academic", "Speaking & Writing Modules", "Listening & Reading Strategies"],
         description: "Targeted band-score achievement strategies guided by 8.5 IELTS alumni mentorship with authentic evaluation benchmarks.",
         highlights: [
@@ -149,6 +163,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         id: "computer-office",
         title: "Computer Basics & MS Office Suite",
         wingOrType: "Foundational IT",
+        imagePath: "/images/courses/computer-office.jpg",
+        imageAlt: "Computer Basics and Microsoft Office Suite Practical Training",
         subjectsOrModules: ["Computer Fundamentals", "Windows OS", "Microsoft Word", "Microsoft PowerPoint", "Email & Internet"],
         description: "Essential computer literacy and office automation skills required across modern educational and corporate workspaces.",
         highlights: [
@@ -162,6 +178,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         id: "excel-tally",
         title: "Advanced Excel & Tally ERP",
         wingOrType: "Finance & Accounting",
+        imagePath: "/images/courses/excel-tally.jpg",
+        imageAlt: "Advanced Excel and Tally Prime GST Accounting Training",
         subjectsOrModules: ["Advanced Excel (VLOOKUP, XLOOKUP, Pivot Tables, Macros)", "Tally Prime & ERP 9", "GST Accounting & Billing", "Financial Reporting"],
         description: "Industry-standard financial accounting, spreadsheet modeling, and business transaction management.",
         highlights: [
@@ -175,6 +193,8 @@ export const RISE_ACADEMY_COURSE_CATEGORIES: CourseCategory[] = [
         id: "digital-marketing-web",
         title: "Digital Marketing & Website Designing",
         wingOrType: "Modern Web & Growth",
+        imagePath: "/images/courses/digital-marketing-web.jpg",
+        imageAlt: "Digital Marketing, SEO, and Website Designing Training",
         subjectsOrModules: ["Digital Marketing Fundamentals", "Social Media Marketing", "SEO Essentials", "Website Designing", "WordPress & CMS"],
         description: "Learn how to build modern websites and drive online growth through digital marketing strategies.",
         highlights: [

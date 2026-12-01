@@ -1,16 +1,22 @@
 'use client'
 
 import React, { useState } from 'react'
-import { PublicHeader } from "@/components/layout/public-header";
-import { PublicFooter } from "@/components/layout/public-footer";
-import { ACADEMY_PLACEHOLDERS } from "@/lib/constants/placeholders";
-import { MapPin, Phone, Mail, Clock, CheckCircle2, MessageSquare, Send, ExternalLink, Navigation } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { PublicHeader } from '@/components/layout/public-header'
+import { PublicFooter } from '@/components/layout/public-footer'
+import { ACADEMY_PLACEHOLDERS } from '@/lib/constants/placeholders'
+import { MapPin, Phone, Mail, Clock, CheckCircle2, MessageSquare, Send, ExternalLink } from 'lucide-react'
+import { supabase } from '@/lib/supabase'
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState({ name: '', phone: '', email: '', course: 'School Tuition (Classes 1–12)', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    course: 'Spoken English & Fluency',
+    message: '',
+  })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -26,28 +32,26 @@ export default function ContactPage() {
         course: form.course,
         message: form.message.trim() || undefined,
         status: 'New',
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
       }
 
-      // 1. Save to Supabase enquiries table
       try {
         await supabase.from('enquiries').insert({
-          name: form.name.trim(),
-          phone: form.phone.trim(),
-          email: form.email.trim() || null,
-          course: form.course,
-          message: form.message.trim() || null,
-          status: 'New'
+          name: newLead.name,
+          phone: newLead.phone,
+          email: newLead.email || null,
+          course: newLead.course,
+          message: newLead.message || null,
+          status: 'New',
         })
-      } catch (dbErr) {
+      } catch {
         // Graceful fallback to localStorage
       }
 
-      // 2. Save to local storage for immediate cross-page sync
-      const stored = typeof window !== 'undefined' ? localStorage.getItem('rise_academy_enquiries') : null
-      const list = stored ? JSON.parse(stored) : []
-      list.unshift(newLead)
       if (typeof window !== 'undefined') {
+        const stored = localStorage.getItem('rise_academy_enquiries')
+        const list = stored ? JSON.parse(stored) : []
+        list.unshift(newLead)
         localStorage.setItem('rise_academy_enquiries', JSON.stringify(list))
       }
 
@@ -58,92 +62,87 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#070d1e] text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#08090b] text-[#f5f2eb] w-full max-w-full overflow-x-hidden">
       <PublicHeader />
       <main className="flex-1 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-[#101d3f] px-3.5 py-1 text-xs font-bold text-orange-400 uppercase tracking-wider mb-3">
-              Official Contact & Admissions
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c89d47]">
+              Official Contact &amp; Admissions
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#f7f4ed] tracking-tight">
               Contact Rise Academy
             </h1>
-            <p className="mt-3 text-base text-slate-300">
-              Have questions regarding course batches, admission eligibility, or trial sessions? Reach out to us directly or visit our campus.
+            <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
+              Have questions regarding course batches, Spoken English timings, admission eligibility, or trial sessions? Reach out directly or visit our Gurugram campus.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            
             {/* Left 6: Contact Info & Maps */}
             <div className="lg:col-span-6 space-y-6">
-              
-              {/* Cards Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <a
                   href={`tel:${ACADEMY_PLACEHOLDERS.phone}`}
-                  className="rounded-2xl border border-[#1e3570] bg-[#0b152d] p-5 hover:border-amber-400/50 transition-colors"
+                  className="rounded-2xl border border-[#222633] bg-[#0e1015] p-5 hover:border-[#c89d47]/50 transition-colors"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/20 text-orange-400 mb-3">
-                    <Phone className="h-5 w-5" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e] mb-3">
+                    <Phone className="h-4 w-4" />
                   </div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400">Direct Phone</h4>
-                  <p className="text-sm font-bold text-white mt-1">{ACADEMY_PLACEHOLDERS.phoneFormatted}</p>
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">Direct Phone</h2>
+                  <p className="text-sm font-semibold text-[#f7f4ed] mt-1">{ACADEMY_PLACEHOLDERS.phoneFormatted}</p>
                 </a>
 
                 <a
                   href={ACADEMY_PLACEHOLDERS.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-2xl border border-emerald-500/30 bg-[#0b152d] p-5 hover:border-emerald-500/60 transition-colors"
+                  className="rounded-2xl border border-emerald-500/30 bg-[#0e1015] p-5 hover:border-emerald-500/60 transition-colors"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 mb-3">
-                    <MessageSquare className="h-5 w-5" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 mb-3">
+                    <MessageSquare className="h-4 w-4" />
                   </div>
-                  <h4 className="text-xs font-bold uppercase text-emerald-400">WhatsApp Chat</h4>
-                  <p className="text-sm font-bold text-white mt-1">+91 {ACADEMY_PLACEHOLDERS.phone}</p>
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">WhatsApp Chat</h2>
+                  <p className="text-sm font-semibold text-[#f7f4ed] mt-1">{ACADEMY_PLACEHOLDERS.phoneFormatted}</p>
                 </a>
 
                 <a
                   href={`mailto:${ACADEMY_PLACEHOLDERS.email}`}
-                  className="rounded-2xl border border-[#1e3570] bg-[#0b152d] p-5 hover:border-amber-400/50 transition-colors"
+                  className="rounded-2xl border border-[#222633] bg-[#0e1015] p-5 hover:border-[#c89d47]/50 transition-colors"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 mb-3">
-                    <Mail className="h-5 w-5" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e] mb-3">
+                    <Mail className="h-4 w-4" />
                   </div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400">Email</h4>
-                  <p className="text-sm font-bold text-white mt-1 truncate">{ACADEMY_PLACEHOLDERS.email}</p>
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">Email</h2>
+                  <p className="text-sm font-semibold text-[#f7f4ed] mt-1 truncate">{ACADEMY_PLACEHOLDERS.email}</p>
                 </a>
 
-                <div className="rounded-2xl border border-[#1e3570] bg-[#0b152d] p-5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 mb-3">
-                    <Clock className="h-5 w-5" />
+                <div className="rounded-2xl border border-[#222633] bg-[#0e1015] p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#14171f] border border-[#252a38] text-[#e4c57e] mb-3">
+                    <Clock className="h-4 w-4" />
                   </div>
-                  <h4 className="text-xs font-bold uppercase text-slate-400">Office Hours</h4>
-                  <p className="text-xs font-bold text-white mt-1">Mon – Sat: 8:00 AM – 8:00 PM</p>
+                  <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-400">Office Hours</h2>
+                  <p className="text-xs font-semibold text-[#f7f4ed] mt-1">Mon – Sat: 8:00 AM – 8:00 PM</p>
                 </div>
               </div>
 
-              {/* Map embed */}
-              <div className="rounded-2xl border border-[#1e3570] bg-[#0b152d] overflow-hidden">
-                <div className="p-4 border-b border-[#162652] flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-bold text-white">
-                    <MapPin className="h-4 w-4 text-orange-400" />
+              <div className="rounded-2xl border border-[#222633] bg-[#0e1015] overflow-hidden">
+                <div className="p-4 border-b border-[#1c202c] flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#f7f4ed]">
+                    <MapPin className="h-4 w-4 text-[#c89d47]" />
                     <span>Campus Location</span>
                   </div>
                   <a
                     href={ACADEMY_PLACEHOLDERS.googleRating.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#e4c57e] hover:underline"
                   >
                     <span>Get Directions</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
-                <div className="aspect-16/9 w-full bg-slate-900">
+                <div className="aspect-video w-full bg-[#101217]">
                   <iframe
                     title="Rise Academy Location Map"
                     src="https://maps.google.com/maps?q=A-117%2C%20Bajghera%20Road%2C%20New%20Palam%20Vihar%2C%20Block%20B%2C%20Chowk%2C%20Sector%20110%2C%20Gurugram%2C%20Haryana%20122017&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -154,34 +153,33 @@ export default function ContactPage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="p-4 text-xs text-slate-300">
-                  <strong className="text-white">A-117, Bajghera Road, New Palam Vihar</strong>
-                  <p className="text-slate-400 mt-0.5">Block B, Chowk, Sector 110, Gurugram, Haryana 122017, India.</p>
+                <div className="p-4 text-xs text-stone-300 border-t border-[#1c202c]">
+                  <strong className="text-[#f7f4ed]">A-117, Bajghera Road, New Palam Vihar</strong>
+                  <p className="text-stone-400 mt-0.5">Block B, Chowk, Sector 110, Gurugram, Haryana 122017, India.</p>
                 </div>
               </div>
-
             </div>
 
             {/* Right 6: Enquiry Form */}
             <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-amber-500/40 bg-[#0b152d] p-6 sm:p-8 shadow-2xl">
-                <h3 className="text-2xl font-bold text-white">Send an Enquiry</h3>
-                <p className="text-xs text-slate-400 mt-1 mb-6">
+              <div className="rounded-2xl border border-[#c89d47]/35 bg-[#0e1015] p-6 sm:p-8 shadow-2xl shadow-black/40">
+                <h2 className="font-serif text-3xl font-semibold text-[#f7f4ed]">Send an Enquiry</h2>
+                <p className="text-xs text-stone-400 mt-1 mb-6">
                   Complete the inquiry form below and our counseling department will respond promptly.
                 </p>
 
                 {submitted ? (
-                  <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/30 p-6 text-center space-y-4">
+                  <div className="rounded-2xl border border-emerald-500/35 bg-emerald-950/25 p-6 text-center space-y-4">
                     <CheckCircle2 className="h-12 w-12 text-emerald-400 mx-auto" />
-                    <h4 className="text-xl font-bold text-white">Enquiry Submitted!</h4>
-                    <p className="text-xs text-slate-300">
-                      Thank you, {form.name}. We have registered your inquiry for <strong className="text-amber-400">{form.course}</strong>. Our academic team will contact you at {form.phone}.
+                    <h3 className="font-serif text-2xl font-semibold text-[#f7f4ed]">Enquiry Submitted!</h3>
+                    <p className="text-xs sm:text-sm text-stone-300">
+                      Thank you, {form.name}. We have registered your inquiry for <strong className="text-[#e4c57e]">{form.course}</strong>. Our academic team will contact you at {form.phone}.
                     </p>
                     <a
                       href={ACADEMY_PLACEHOLDERS.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-md hover:bg-emerald-500"
+                      className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-white transition-colors"
                     >
                       <MessageSquare className="h-4 w-4" />
                       <span>Chat on WhatsApp</span>
@@ -190,99 +188,102 @@ export default function ContactPage() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-stone-300 mb-1.5">
                         Full Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="Student or parent name"
-                        className="w-full rounded-xl border border-[#1e3570] bg-[#070d1e] px-4 py-3 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                        className="w-full rounded-xl border border-[#252a38] bg-[#14171f] px-4 py-3 text-xs text-[#f5f2eb] placeholder-stone-500 focus:border-[#c89d47] focus:outline-none"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                        <label htmlFor="contact-phone" className="block text-xs font-medium text-stone-300 mb-1.5">
                           Phone Number *
                         </label>
                         <input
+                          id="contact-phone"
                           type="tel"
                           required
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
                           placeholder="e.g. 7042481547"
-                          className="w-full rounded-xl border border-[#1e3570] bg-[#070d1e] px-4 py-3 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                          className="w-full rounded-xl border border-[#252a38] bg-[#14171f] px-4 py-3 text-xs text-[#f5f2eb] placeholder-stone-500 focus:border-[#c89d47] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                        <label htmlFor="contact-email" className="block text-xs font-medium text-stone-300 mb-1.5">
                           Email (Optional)
                         </label>
                         <input
+                          id="contact-email"
                           type="email"
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
                           placeholder="name@example.com"
-                          className="w-full rounded-xl border border-[#1e3570] bg-[#070d1e] px-4 py-3 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                          className="w-full rounded-xl border border-[#252a38] bg-[#14171f] px-4 py-3 text-xs text-[#f5f2eb] placeholder-stone-500 focus:border-[#c89d47] focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="contact-course" className="block text-xs font-medium text-stone-300 mb-1.5">
                         Program of Interest *
                       </label>
                       <select
+                        id="contact-course"
                         value={form.course}
                         onChange={(e) => setForm({ ...form, course: e.target.value })}
-                        className="w-full rounded-xl border border-[#1e3570] bg-[#070d1e] px-4 py-3 text-xs text-white focus:border-amber-400 focus:outline-none"
+                        className="w-full rounded-xl border border-[#252a38] bg-[#14171f] px-4 py-3 text-xs text-[#f5f2eb] focus:border-[#c89d47] focus:outline-none"
                       >
+                        <option value="Spoken English & Fluency">Spoken English &amp; Fluency</option>
+                        <option value="Personality Development & Interview Preparation">Personality Development &amp; Interview Preparation</option>
+                        <option value="IELTS / PTE Academic">IELTS / PTE Academic</option>
                         <option value="School Tuition (Junior Wing 1–5)">School Tuition (Junior Wing 1–5)</option>
                         <option value="School Tuition (Middle Wing 6–8)">School Tuition (Middle Wing 6–8)</option>
                         <option value="School Tuition (Senior Wing 9–12)">School Tuition (Senior Wing 9–12)</option>
-                        <option value="Spoken English & Fluency">Spoken English & Fluency</option>
-                        <option value="Personality Development & Interview Preparation">Personality Development & Interview Preparation</option>
-                        <option value="IELTS / PTE Academic">IELTS / PTE Academic</option>
-                        <option value="Computer Basics & MS Office">Computer Basics & MS Office</option>
-                        <option value="Advanced Excel & Tally ERP">Advanced Excel & Tally ERP</option>
-                        <option value="Digital Marketing & Web Designing">Digital Marketing & Web Designing</option>
+                        <option value="Computer Basics & MS Office">Computer Basics &amp; MS Office</option>
+                        <option value="Advanced Excel & Tally ERP">Advanced Excel &amp; Tally ERP</option>
+                        <option value="Digital Marketing & Web Designing">Digital Marketing &amp; Web Designing</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">
+                      <label htmlFor="contact-message" className="block text-xs font-medium text-stone-300 mb-1.5">
                         Message / Query
                       </label>
                       <textarea
+                        id="contact-message"
                         rows={3}
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         placeholder="Tell us about student's current grade or any specific requirements..."
-                        className="w-full rounded-xl border border-[#1e3570] bg-[#070d1e] px-4 py-3 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                        className="w-full rounded-xl border border-[#252a38] bg-[#14171f] px-4 py-3 text-xs text-[#f5f2eb] placeholder-stone-500 focus:border-[#c89d47] focus:outline-none"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-amber-600 py-3.5 text-xs font-bold text-slate-950 shadow-md hover:from-orange-400 hover:to-amber-500 transition-all cursor-pointer"
+                      disabled={loading}
+                      className="w-full flex items-center justify-center gap-2 rounded-full bg-[#c89d47] hover:bg-[#d8ad58] py-3.5 text-xs font-semibold text-[#08090b] transition-colors cursor-pointer disabled:opacity-60"
                     >
                       <Send className="h-4 w-4" />
-                      <span>Submit Inquiry</span>
+                      <span>{loading ? 'Submitting...' : 'Submit Inquiry'}</span>
                     </button>
                   </form>
                 )}
-
               </div>
             </div>
-
           </div>
-
         </div>
       </main>
       <PublicFooter />
     </div>
-  );
+  )
 }

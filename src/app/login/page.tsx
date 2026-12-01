@@ -238,22 +238,22 @@ export default function LoginPage() {
       {/* ========================================================
           LEFT PANEL — Rise Academy Welcome & Institutional Identity
           ======================================================== */}
-      <div className="hidden lg:flex lg:w-1/2 xl:w-5/12 bg-[#070d1e] border-r border-[#162652] flex-col justify-between p-10 xl:p-14 relative overflow-hidden select-none">
+      <div className="hidden lg:flex lg:w-1/2 xl:w-5/12 bg-[#08090b] border-r border-[#222633] flex-col justify-between p-10 xl:p-14 relative overflow-hidden select-none">
         
-        {/* Subtle Decorative Geometry & Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(#1e3570_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Subtle Decorative Geometry & Warm Gold Glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(#252a38_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none" />
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#c89d47]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#c89d47]/8 rounded-full blur-3xl pointer-events-none" />
 
         {/* 1. Header: Logo & Branding */}
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-3.5 group">
             <RiseAcademyLogo size={46} showText={false} />
             <div className="flex flex-col">
-              <span className="text-xl xl:text-2xl font-black font-serif text-white tracking-tight leading-none group-hover:text-amber-300 transition-colors">
+              <span className="text-xl xl:text-2xl font-semibold font-serif text-[#f7f4ed] tracking-tight leading-none group-hover:text-[#e4c57e] transition-colors">
                 Rise Academy
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-orange-400 mt-1">
+              <span className="text-[10px] uppercase font-semibold tracking-widest text-[#c89d47] mt-1">
                 {ACADEMY_PLACEHOLDERS.tagline}
               </span>
             </div>
@@ -264,17 +264,17 @@ export default function LoginPage() {
         <div className="relative z-10 my-auto py-8 space-y-7 max-w-lg">
           
           {/* Tagline Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101d3f] border border-[#1e3570] text-amber-300 text-xs font-semibold shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>{ACADEMY_PLACEHOLDERS.secondaryTagline}</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101217] border border-[#252a38] text-[#e4c57e] text-xs font-medium shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#c89d47] shrink-0" />
+            <span>Speak with Confidence. Rise with Excellence.</span>
           </div>
 
           {/* Academic Headline */}
           <div className="space-y-3">
-            <h1 className="text-3xl xl:text-4xl font-black text-white tracking-tight leading-tight">
+            <h1 className="font-serif text-3xl xl:text-5xl font-semibold text-[#f7f4ed] tracking-tight leading-tight">
               Your Journey to Excellence Starts Here
             </h1>
-            <p className="text-sm xl:text-base text-slate-300 leading-relaxed font-normal">
+            <p className="text-sm xl:text-base text-stone-300 leading-relaxed font-normal">
               Access your learning journey, stay connected with your academy, and keep track of your academic progress.
             </p>
           </div>
@@ -282,42 +282,42 @@ export default function LoginPage() {
           {/* Institutional Highlights Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
             
-            <div className="p-4 rounded-xl bg-[#0b152d] border border-[#162652] space-y-1.5">
-              <div className="flex items-center gap-2 text-amber-400">
+            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+              <div className="flex items-center gap-2 text-[#e4c57e]">
                 <GraduationCap className="w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Leadership</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Leadership</span>
               </div>
-              <p className="text-xs font-medium text-slate-300 leading-snug">
+              <p className="text-xs font-medium text-stone-300 leading-snug">
                 Under the mentorship of Ravil Sir (DU Alumnus, 8.5 IELTS)
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0b152d] border border-[#162652] space-y-1.5">
+            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
               <div className="flex items-center gap-2 text-emerald-400">
                 <Award className="w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Rating</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Rating</span>
               </div>
-              <p className="text-xs font-medium text-slate-300 leading-snug">
-                4.9 ★ Rating on Google (1,000+ documented reviews)
+              <p className="text-xs font-medium text-stone-300 leading-snug">
+                4.9 ★ Rating on Google ({ACADEMY_PLACEHOLDERS.googleRating.reviewCount} documented reviews)
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0b152d] border border-[#162652] space-y-1.5">
-              <div className="flex items-center gap-2 text-orange-400">
+            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+              <div className="flex items-center gap-2 text-[#c89d47]">
                 <ShieldCheck className="w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Curriculum</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Curriculum</span>
               </div>
-              <p className="text-xs font-medium text-slate-300 leading-snug">
-                CBSE, ICSE, Board Foundations & Spoken English
+              <p className="text-xs font-medium text-stone-300 leading-snug">
+                CBSE, ICSE, Board Foundations &amp; Spoken English
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#0b152d] border border-[#162652] space-y-1.5">
-              <div className="flex items-center gap-2 text-amber-400">
+            <div className="p-4 rounded-xl bg-[#0e1015] border border-[#222633] space-y-1.5">
+              <div className="flex items-center gap-2 text-[#e4c57e]">
                 <MapPin className="w-4 h-4" />
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Campus</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-300">Campus</span>
               </div>
-              <p className="text-xs font-medium text-slate-300 leading-snug">
+              <p className="text-xs font-medium text-stone-300 leading-snug">
                 Sector 110, New Palam Vihar, Gurugram
               </p>
             </div>
@@ -327,12 +327,12 @@ export default function LoginPage() {
         </div>
 
         {/* 3. Footer: Contact & Integrity */}
-        <div className="relative z-10 pt-6 border-t border-[#162652] flex items-center justify-between text-xs text-slate-400 font-medium">
+        <div className="relative z-10 pt-6 border-t border-[#222633] flex items-center justify-between text-xs text-stone-400 font-medium">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>Official Institutional Portal</span>
           </div>
-          <span className="font-mono text-[11px] text-slate-400">{ACADEMY_PLACEHOLDERS.phoneFormatted}</span>
+          <span className="font-mono text-[11px] text-stone-400">{ACADEMY_PLACEHOLDERS.phoneFormatted}</span>
         </div>
 
       </div>
