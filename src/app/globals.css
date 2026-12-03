@@ -63,6 +63,65 @@ body {
   display: none;
 }
 
+@keyframes review-slide-in-from-right {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(44px, -10px, 0) scale(0.95) rotate(2.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes review-slide-in-from-left {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(-44px, -10px, 0) scale(0.95) rotate(-2.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes review-slide-out-left {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-115%, 10px, 0) scale(0.94) rotate(-6deg);
+  }
+}
+
+@keyframes review-slide-out-right {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, 10px, 0) scale(0.94) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-review-in-next {
+    animation: review-slide-in-from-right 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-review-in-prev {
+    animation: review-slide-in-from-left 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-review-out-next {
+    animation: review-slide-out-left 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-review-out-prev {
+    animation: review-slide-out-right 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
