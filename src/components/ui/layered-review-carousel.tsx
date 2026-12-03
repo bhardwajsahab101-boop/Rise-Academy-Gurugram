@@ -24,10 +24,10 @@ interface LayeredReviewCarouselProps {
 }
 
 /**
- * Interactive 3D stacked Google Review card deck with:
- * - Real directional slide-in / slide-out animation
- * - Live finger/mouse drag tracking
- * - Automatic gentle sliding (pauses on hover, drag, or keyboard focus)
+ * Interactive 3D circular card-deck shuffle:
+ * - Swiping/advancing sends the latest front card swinging out and tucking cleanly behind the stack.
+ * - Simultaneously, the card behind rises upward and scales forward into the front slot.
+ * - Live drag feedback previews the upward rise of the backward card under your finger/mouse.
  */
 export function LayeredReviewCarousel({
   items,
@@ -37,12 +37,12 @@ export function LayeredReviewCarousel({
   const [activeIndex, setActiveIndex] = useState(0)
   const [direction, setDirection] = useState<'next' | 'prev'>('next')
   const [leavingIndex, setLeavingIndex] = useState<number | null>(null)
+  const [hasInteracted, setHasInteracted] = useState(false)
   const [dragX, setDragX] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
 
   const pointerStartX = useRef<number | null>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
   const leaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const count = items.length
 
@@ -58,6 +58,7 @@ export function LayeredReviewCarousel({
           ? 'next'
           : 'prev')
 
+      setHasInteracted(true)
       setDirection(inferredDir)
       setLeavingIndex(activeIndex)
       setActiveIndex(normalized)
@@ -65,7 +66,7 @@ export function LayeredReviewCarousel({
       if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current)
       leaveTimerRef.current = setTimeout(() => {
         setLeavingIndex(null)
-      }, 370)
+      }, 540)
     },
     [activeIndex, count]
   )
@@ -76,7 +77,7 @@ export function LayeredReviewCarousel({
     }
   }, [])
 
-  // Auto-slide cleanly while visible and not paused/dragging
+  // Gentle auto-slide while visible and not paused or dragged
   useEffect(() => {
     if (isPaused || isDragging || count <= 1) return
     if (
@@ -128,12 +129,12 @@ export function LayeredReviewCarousel({
     }
   }
 
+  const dragProgress = isDragging ? Math.min(1, Math.abs(dragX) / 140) : 0
   const stackOffsets = [2, 1, 0]
   const leavingItem = leavingIndex !== null ? items[leavingIndex] : null
 
   return (
     <div
-      ref={containerRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -158,8 +159,35 @@ export function LayeredReviewCarousel({
           const item = items[itemIdx]
           if (!item) return null
 
+          // Avoid rendering a duplicate static rear card while the leaving card is tucking into back
+          if (!isDragging && leavingIndex === itemIdx && layerOffset > 0) {
+            return null
+          }
+
           const isFront = layerOffset === 0
+          const isImmediateBack = layerOffset === 1
           const initial = (item.sourceLabel || 'R').trim().charAt(0).toUpperCase()
+
+          let liveStyle: React.CSSProperties | undefined
+          if (isDragging) {
+            if (isFront) {
+              liveStyle = {
+                transform: `translate3d(${dragX}px, ${-dragProgress * 6}px, 0) scale(${1 - dragProgress * 0.04}) rotate(${dragX * 0.05}deg)`,
+                transition: 'none',
+              }
+            } else if (isImmediateBack) {
+              // Backward card rises upward and forward live as user slides the top card
+              const x = 10 * (1 - dragProgress)
+              const y = -10 + 10 * dragProgress
+              const scale = 0.95 + 0.05 * dragProgress
+              const rot = 2 * (1 - dragProgress)
+              liveStyle = {
+                transform: `translate3d(${x}px, ${y}px, 0) scale(${scale}) rotate(${rot}deg)`,
+                opacity: 0.88 + 0.12 * dragProgress,
+                transition: 'none',
+              }
+            }
+          }
 
           return (
             <article
@@ -168,25 +196,17 @@ export function LayeredReviewCarousel({
                 if (!isFront) goTo(itemIdx, 'next')
               }}
               aria-hidden={!isFront}
-              style={
-                isFront && isDragging
-                  ? {
-                      transform: `translate3d(${dragX}px, 0, 0) rotate(${dragX * 0.04}deg)`,
-                      transition: 'none',
-                    }
-                  : undefined
-              }
+              style={liveStyle}
               className={cn(
                 'rounded-3xl border p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ease-out motion-reduce:transition-none',
                 isFront
                   ? cn(
                       'relative z-30 w-full min-h-[310px] border-white/[0.14] bg-[#161D33] shadow-2xl shadow-black/70 cursor-grab active:cursor-grabbing',
-                      !isDragging &&
-                        (direction === 'next' ? 'animate-review-in-next' : 'animate-review-in-prev')
+                      hasInteracted && !isDragging && 'animate-review-promote-up'
                     )
-                  : layerOffset === 1
-                    ? 'absolute inset-0 z-20 border-white/[0.08] bg-[#13192B]/95 translate-x-2.5 -translate-y-2.5 rotate-[2deg] opacity-90 cursor-pointer hover:translate-x-3 hover:-translate-y-3'
-                    : 'absolute inset-0 z-10 border-white/[0.06] bg-[#101526]/90 translate-x-4 -translate-y-4 rotate-[3.6deg] opacity-70 cursor-pointer'
+                  : isImmediateBack
+                    ? 'absolute inset-0 z-20 border-white/[0.08] bg-[#13192B]/95 translate-x-2.5 -translate-y-2.5 scale-[0.95] rotate-[2deg] opacity-90 cursor-pointer hover:translate-x-3 hover:-translate-y-3'
+                    : 'absolute inset-0 z-10 border-white/[0.06] bg-[#101526]/90 translate-x-4 -translate-y-4 scale-[0.91] rotate-[3.6deg] opacity-70 cursor-pointer'
               )}
             >
               <div className="space-y-4">
@@ -217,13 +237,14 @@ export function LayeredReviewCarousel({
           )
         })}
 
-        {/* Outgoing Card Sliding Off the Deck */}
+        {/* Latest Swiped Card Tucking Backward Behind the Deck */}
         {leavingItem && (
           <article
+            key={`leaving-${leavingItem.id}-${activeIndex}`}
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute inset-0 z-40 rounded-3xl border border-white/[0.14] bg-[#161D33] p-6 sm:p-7 flex flex-col justify-between shadow-2xl shadow-black/70',
-              direction === 'next' ? 'animate-review-out-next' : 'animate-review-out-prev'
+              'pointer-events-none absolute inset-0 rounded-3xl border border-white/[0.12] bg-[#13192B] p-6 sm:p-7 flex flex-col justify-between shadow-2xl shadow-black/70',
+              direction === 'next' ? 'animate-review-to-back-next' : 'animate-review-to-back-prev'
             )}
           >
             <div className="space-y-4">
